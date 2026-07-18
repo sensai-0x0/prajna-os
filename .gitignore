@@ -1,0 +1,15 @@
+.env
+.env.*
+secrets/
+vault/30-sealed/
+vault/20-client-coded/
+orchestration/langgraph/checkpoints.sqlite
+node_modules/
+__pycache__/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+observability/data/

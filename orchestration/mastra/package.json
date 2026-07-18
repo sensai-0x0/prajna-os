@@ -1,0 +1,16 @@
+{
+  "name": "agentic-os-mastra",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "extract": "tsx src/workflows/extraction.ts"
+  },
+  "dependencies": {
+    "@mastra/core": "^0.10.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

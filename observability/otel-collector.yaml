@@ -1,0 +1,49 @@
+# Floor 5 — The Watchtower. Self-hosted OTel collector; nothing leaves localhost.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 5s
+  attributes/scrub:
+    actions:
+      # Defense in depth: strip anything that smells like content or secrets
+      - key: user.prompt
+        action: delete
+      - key: api_key
+        action: delete
+  filter/localonly: {}
+
+exporters:
+  prometheus:
+    endpoint: 0.0.0.0:9464
+    resource_to_telemetry_conversion:
+      enabled: true
+  file/logs:
+    path: /data/otel-logs.jsonl
+    rotation:
+      max_megabytes: 50
+      max_backups: 10
+  debug:
+    verbosity: basic
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+service:
+  extensions: [health_check]
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [attributes/scrub, batch]
+      exporters: [prometheus]
+    logs:
+      receivers: [otlp]
+      processors: [attributes/scrub, batch]
+      exporters: [file/logs]

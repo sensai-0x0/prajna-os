@@ -1,0 +1,20 @@
+{
+  "//": "Deploy to /Library/Application Support/ClaudeCode/managed-settings.json (macOS) or /etc/claude-code/managed-settings.json (Linux). Enterprise-managed settings cannot be overridden by user or project settings.",
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Bash(chmod 777:*)",
+      "Read(**/30-sealed/**)",
+      "Edit(**/30-sealed/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "WebFetch"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1"
+  },
+  "forceLoginMethod": "console"
+}

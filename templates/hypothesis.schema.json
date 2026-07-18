@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Hypothesis",
+  "type": "object",
+  "required": ["hypothesis", "methodology", "keywords", "origin", "created"],
+  "properties": {
+    "hypothesis": { "type": "string", "minLength": 20 },
+    "methodology": { "type": "string" },
+    "keywords": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+    "parent_notes": { "type": "array", "items": { "type": "string" } },
+    "origin": { "enum": ["designated", "gap-scan"] },
+    "raw": { "type": "string" },
+    "created": { "type": "string", "format": "date-time" }
+  }
+}
