@@ -1,0 +1,15 @@
+{
+  "hypothesis": "Betweenness centrality on citation graphs might predict which preprints become foundational 12 months out better than early citation velocity does.",
+  "methodology": "Test on the arXiv cs.LG 2023 cohort with Neo4j GDS.",
+  "keywords": [
+    "betweenness centrality",
+    "citation graphs",
+    "citation velocity",
+    "arXiv cs.LG",
+    "Neo4j GDS"
+  ],
+  "parent_notes": [],
+  "origin": "designated",
+  "created": "2026-07-18T00:00:00Z",
+  "raw": "Betweenness centrality on citation graphs might predict which preprints become\nfoundational 12 months out better than early citation velocity does. Could test\non the arXiv cs.LG 2023 cohort with Neo4j GDS."
+}
